@@ -1,0 +1,42 @@
+#!/bin/bash
+# voidvoice - Main entry point for Voidwalker voice interface
+# Usage:
+#   voidvoice speak "text"     - Make me speak
+#   voidvoice listen           - Listen and transcribe (STT only)
+#   voidvoice chat             - Full voice assistant (listen + respond + speak)
+
+VOICE_DIR="$HOME/voice-stack"
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+
+case "$1" in
+    speak)
+        shift
+        if [ -n "$*" ]; then
+            "$VOICE_DIR/speak.sh" "$@"
+        else
+            "$VOICE_DIR/speak.sh"
+        fi
+        ;;
+    listen)
+        source "$VOICE_DIR/venv/bin/activate"
+        python3 "$VOICE_DIR/listen.py"
+        ;;
+    chat)
+        source "$VOICE_DIR/venv/bin/activate"
+        python3 "$VOICE_DIR/voice_assistant.py"
+        ;;
+    test)
+        echo "Testing TTS..."
+        "$VOICE_DIR/speak.sh" "Voice test successful. All systems operational."
+        echo "✅ TTS test complete"
+        ;;
+    *)
+        echo "Voidwalker Voice Interface"
+        echo ""
+        echo "Usage:"
+        echo "  voidvoice speak \"text\"  - Make Voidwalker speak"
+        echo "  voidvoice listen        - Speech-to-text (outputs to stdout)"
+        echo "  voidvoice chat          - Full voice assistant loop"
+        echo "  voidvoice test          - Test TTS output"
+        ;;
+esac

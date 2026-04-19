@@ -1,0 +1,12 @@
+whisper/
+venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+models/
+*.bin
+*.pt
+*.wav
+*.mp3
+.DS_Store
